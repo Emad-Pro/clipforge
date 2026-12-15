@@ -1,20 +1,20 @@
+import 'package:clipforge/clipforge.dart';
 import 'package:flutter/material.dart';
-import 'package:frameforge/frameforge.dart';
 
 import 'src/demo_page.dart';
 import 'src/demos.dart';
 import 'src/self_check.dart';
 
-void main() => runApp(const FrameforgeExample());
+void main() => runApp(const ClipforgeExample());
 
-class FrameforgeExample extends StatelessWidget {
-  const FrameforgeExample({super.key});
+class ClipforgeExample extends StatelessWidget {
+  const ClipforgeExample({super.key});
 
   @override
   Widget build(BuildContext context) {
     final bool selfCheck = Uri.base.queryParameters.containsKey('selfcheck');
     return MaterialApp(
-      title: 'frameforge',
+      title: 'clipforge',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
@@ -33,7 +33,7 @@ class GalleryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('frameforge'),
+        title: const Text('clipforge'),
         actions: <Widget>[
           IconButton(
             tooltip: 'Check this device',

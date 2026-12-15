@@ -1,5 +1,5 @@
+import 'package:clipforge/clipforge.dart';
 import 'package:flutter/material.dart';
-import 'package:frameforge/frameforge.dart';
 
 import 'demos.dart';
 import 'save.dart';
@@ -48,7 +48,7 @@ class _DemoPageState extends State<DemoPage> {
       if (mounted) setState(() => _result = result);
     } on RenderCancelledException {
       // The user pressed cancel; nothing to report.
-    } on FrameforgeException catch (e) {
+    } on ClipforgeException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
       if (mounted) setState(() => _job = null);

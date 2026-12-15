@@ -1,4 +1,4 @@
-#include "frameforge_plugin.h"
+#include "clipforge_plugin.h"
 
 #include <flutter/standard_method_codec.h>
 #include <mfapi.h>
@@ -12,7 +12,7 @@
 
 #include "mf_audio_decoder.h"
 
-namespace frameforge {
+namespace clipforge {
 
 namespace {
 
@@ -126,18 +126,18 @@ void MediaThread::Run() {
   if (SUCCEEDED(com)) CoUninitialize();
 }
 
-// FrameforgePlugin ------------------------------------------------------------
+// ClipforgePlugin ------------------------------------------------------------
 
-void FrameforgePlugin::RegisterWithRegistrar(
+void ClipforgePlugin::RegisterWithRegistrar(
     flutter::PluginRegistrarWindows* registrar) {
-  registrar->AddPlugin(std::make_unique<FrameforgePlugin>(registrar));
+  registrar->AddPlugin(std::make_unique<ClipforgePlugin>(registrar));
 }
 
-FrameforgePlugin::FrameforgePlugin(flutter::PluginRegistrarWindows* registrar)
+ClipforgePlugin::ClipforgePlugin(flutter::PluginRegistrarWindows* registrar)
     : registrar_(registrar),
-      reply_message_(RegisterWindowMessageW(L"dev.frameforge.reply")) {
+      reply_message_(RegisterWindowMessageW(L"dev.clipforge.reply")) {
   channel_ = std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
-      registrar->messenger(), "dev.frameforge/encoder",
+      registrar->messenger(), "dev.clipforge/encoder",
       &flutter::StandardMethodCodec::GetInstance());
   channel_->SetMethodCallHandler([this](const auto& call, auto result) {
     HandleMethodCall(call, std::move(result));
@@ -148,7 +148,7 @@ FrameforgePlugin::FrameforgePlugin(flutter::PluginRegistrarWindows* registrar)
       });
 }
 
-FrameforgePlugin::~FrameforgePlugin() {
+ClipforgePlugin::~ClipforgePlugin() {
   channel_->SetMethodCallHandler(nullptr);
   registrar_->UnregisterTopLevelWindowProcDelegate(window_proc_id_);
   // Release the encoders on the thread that created them; the media
@@ -156,14 +156,14 @@ FrameforgePlugin::~FrameforgePlugin() {
   media_.Post([this] { sessions_.clear(); });
 }
 
-std::optional<LRESULT> FrameforgePlugin::HandleWindowProc(HWND, UINT message,
+std::optional<LRESULT> ClipforgePlugin::HandleWindowProc(HWND, UINT message,
                                                           WPARAM, LPARAM) {
   if (message != reply_message_) return std::nullopt;
   DrainReplies();
   return 0;
 }
 
-void FrameforgePlugin::Reply(std::function<void()> reply) {
+void ClipforgePlugin::Reply(std::function<void()> reply) {
   {
     std::lock_guard<std::mutex> lock(replies_mutex_);
     replies_.push_back(std::move(reply));
@@ -178,7 +178,7 @@ void FrameforgePlugin::Reply(std::function<void()> reply) {
   }
 }
 
-void FrameforgePlugin::DrainReplies() {
+void ClipforgePlugin::DrainReplies() {
   std::deque<std::function<void()>> ready;
   {
     std::lock_guard<std::mutex> lock(replies_mutex_);
@@ -187,7 +187,7 @@ void FrameforgePlugin::DrainReplies() {
   for (auto& reply : ready) reply();
 }
 
-void FrameforgePlugin::HandleMethodCall(
+void ClipforgePlugin::HandleMethodCall(
     const flutter::MethodCall<flutter::EncodableValue>& call,
     std::unique_ptr<Result> unique_result) {
   std::shared_ptr<Result> result = std::move(unique_result);
@@ -372,4 +372,4 @@ void FrameforgePlugin::HandleMethodCall(
   result->NotImplemented();
 }
 
-}  // namespace frameforge
+}  // namespace clipforge

@@ -1,5 +1,5 @@
-#ifndef FLUTTER_PLUGIN_FRAMEFORGE_MF_ENCODER_H_
-#define FLUTTER_PLUGIN_FRAMEFORGE_MF_ENCODER_H_
+#ifndef FLUTTER_PLUGIN_CLIPFORGE_MF_ENCODER_H_
+#define FLUTTER_PLUGIN_CLIPFORGE_MF_ENCODER_H_
 
 #include <mfapi.h>
 #include <mfidl.h>
@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-namespace frameforge {
+namespace clipforge {
 
 struct EncoderConfig {
   int width = 0;
@@ -76,6 +76,6 @@ class MfEncoder {
 
 std::string HresultMessage(HRESULT hr);
 
-}  // namespace frameforge
+}  // namespace clipforge
 
-#endif  // FLUTTER_PLUGIN_FRAMEFORGE_MF_ENCODER_H_
+#endif  // FLUTTER_PLUGIN_CLIPFORGE_MF_ENCODER_H_

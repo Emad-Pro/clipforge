@@ -7,7 +7,7 @@ import Foundation
 #endif
 
 /// An error with a code that the Dart side understands.
-struct FrameforgeError: Error {
+struct ClipforgeError: Error {
   let code: String
   let message: String
 }
@@ -17,8 +17,8 @@ struct FrameforgeError: Error {
 ///
 /// All media work runs on one serial queue, in the order the calls arrive;
 /// results go back on the main queue.
-public class FrameforgePlugin: NSObject, FlutterPlugin {
-  private let queue = DispatchQueue(label: "dev.frameforge.encoder", qos: .userInitiated)
+public class ClipforgePlugin: NSObject, FlutterPlugin {
+  private let queue = DispatchQueue(label: "dev.clipforge.encoder", qos: .userInitiated)
   private var sessions: [Int64: Mp4Writer] = [:]
   private var nextSession: Int64 = 1
 
@@ -28,8 +28,8 @@ public class FrameforgePlugin: NSObject, FlutterPlugin {
     #else
       let messenger = registrar.messenger
     #endif
-    let channel = FlutterMethodChannel(name: "dev.frameforge/encoder", binaryMessenger: messenger)
-    let instance = FrameforgePlugin()
+    let channel = FlutterMethodChannel(name: "dev.clipforge/encoder", binaryMessenger: messenger)
+    let instance = ClipforgePlugin()
     registrar.addMethodCallDelegate(instance, channel: channel)
   }
 
@@ -45,7 +45,7 @@ public class FrameforgePlugin: NSObject, FlutterPlugin {
       do {
         let value = try block()
         DispatchQueue.main.async { result(value) }
-      } catch let error as FrameforgeError {
+      } catch let error as ClipforgeError {
         DispatchQueue.main.async {
           result(FlutterError(code: error.code, message: error.message, details: nil))
         }
@@ -60,7 +60,7 @@ public class FrameforgePlugin: NSObject, FlutterPlugin {
   private func session(_ args: [String: Any]) throws -> Mp4Writer {
     let id = (args["session"] as? NSNumber)?.int64Value ?? -1
     guard let writer = sessions[id] else {
-      throw FrameforgeError(code: "no_session", message: "The encoder session has ended.")
+      throw ClipforgeError(code: "no_session", message: "The encoder session has ended.")
     }
     return writer
   }

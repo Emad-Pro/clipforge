@@ -31,6 +31,6 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: frameforge and `flutter --version`.
+      description: clipforge and `flutter --version`.
     validations:
       required: true

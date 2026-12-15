@@ -36,7 +36,7 @@ abstract final class VideoRenderer {
   /// Returns null when it can, or the reason when it cannot, such as a
   /// browser without WebCodecs.
   static Future<String?> unsupportedReason() =>
-      FrameforgeBackend.instance.unsupportedReason();
+      ClipforgeBackend.instance.unsupportedReason();
 
   /// Renders [composition] and returns the finished video.
   static Future<RenderResult> render(
@@ -94,7 +94,7 @@ class RenderJob extends ChangeNotifier {
   /// How far the render has come. Listeners hear every change.
   RenderProgress get progress => _progress;
 
-  /// The finished video. Completes with a [FrameforgeException] when the
+  /// The finished video. Completes with a [ClipforgeException] when the
   /// render fails, and with [RenderCancelledException] after [cancel].
   Future<RenderResult> get result => _completer.future;
 
@@ -132,7 +132,7 @@ class RenderJob extends ChangeNotifier {
 
   Future<RenderResult> _render() async {
     final VideoComposition c = composition;
-    final FrameforgeBackend backend = FrameforgeBackend.instance;
+    final ClipforgeBackend backend = ClipforgeBackend.instance;
     final int width = (c.size.width * settings.scale).round();
     final int height = (c.size.height * settings.scale).round();
     _validate(width, height);

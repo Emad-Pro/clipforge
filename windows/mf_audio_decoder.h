@@ -1,11 +1,11 @@
-#ifndef FLUTTER_PLUGIN_FRAMEFORGE_MF_AUDIO_DECODER_H_
-#define FLUTTER_PLUGIN_FRAMEFORGE_MF_AUDIO_DECODER_H_
+#ifndef FLUTTER_PLUGIN_CLIPFORGE_MF_AUDIO_DECODER_H_
+#define FLUTTER_PLUGIN_CLIPFORGE_MF_AUDIO_DECODER_H_
 
 #include <cstdint>
 #include <string>
 #include <vector>
 
-namespace frameforge {
+namespace clipforge {
 
 struct DecodedAudio {
   int sample_rate = 0;
@@ -20,6 +20,6 @@ struct DecodedAudio {
 bool DecodeAudioFile(const std::wstring& path, DecodedAudio* out,
                      std::string* error);
 
-}  // namespace frameforge
+}  // namespace clipforge
 
-#endif  // FLUTTER_PLUGIN_FRAMEFORGE_MF_AUDIO_DECODER_H_
+#endif  // FLUTTER_PLUGIN_CLIPFORGE_MF_AUDIO_DECODER_H_

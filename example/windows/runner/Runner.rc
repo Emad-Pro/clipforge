@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "dev.frameforge" "\0"
-            VALUE "FileDescription", "frameforge_example" "\0"
+            VALUE "CompanyName", "dev.clipforge" "\0"
+            VALUE "FileDescription", "clipforge_example" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "frameforge_example" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 dev.frameforge. All rights reserved." "\0"
-            VALUE "OriginalFilename", "frameforge_example.exe" "\0"
-            VALUE "ProductName", "frameforge_example" "\0"
+            VALUE "InternalName", "clipforge_example" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 dev.clipforge. All rights reserved." "\0"
+            VALUE "OriginalFilename", "clipforge_example.exe" "\0"
+            VALUE "ProductName", "clipforge_example" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

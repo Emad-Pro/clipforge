@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:frameforge/frameforge_backend.dart';
+import 'package:clipforge/clipforge_backend.dart';
 
 /// Records what the renderer sends instead of encoding it.
-class FakeBackend extends FrameforgeBackend {
+class FakeBackend extends ClipforgeBackend {
   FakeBackend({this.unsupported, this.failAtFrame, this.decoded});
 
   final String? unsupported;

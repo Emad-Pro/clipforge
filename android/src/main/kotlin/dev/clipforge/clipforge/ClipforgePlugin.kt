@@ -1,4 +1,4 @@
-package dev.frameforge.frameforge
+package dev.clipforge.clipforge
 
 import android.os.Handler
 import android.os.Looper
@@ -11,7 +11,7 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
 /** An error with a code that the Dart side understands. */
-class FrameforgeError(val code: String, message: String) : Exception(message)
+class ClipforgeError(val code: String, message: String) : Exception(message)
 
 /**
  * Encodes MP4 files with MediaCodec and MediaMuxer, and decodes sound with
@@ -20,7 +20,7 @@ class FrameforgeError(val code: String, message: String) : Exception(message)
  * All media work runs on one background thread, in the order the calls
  * arrive; results go back on the main thread.
  */
-class FrameforgePlugin : FlutterPlugin, MethodCallHandler {
+class ClipforgePlugin : FlutterPlugin, MethodCallHandler {
   private lateinit var channel: MethodChannel
   private val main = Handler(Looper.getMainLooper())
   private var worker: ExecutorService? = null
@@ -29,9 +29,9 @@ class FrameforgePlugin : FlutterPlugin, MethodCallHandler {
 
   override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
     worker = Executors.newSingleThreadExecutor { runnable ->
-      Thread(runnable, "frameforge-encoder")
+      Thread(runnable, "clipforge-encoder")
     }
-    channel = MethodChannel(binding.binaryMessenger, "dev.frameforge/encoder")
+    channel = MethodChannel(binding.binaryMessenger, "dev.clipforge/encoder")
     channel.setMethodCallHandler(this)
   }
 
@@ -55,7 +55,7 @@ class FrameforgePlugin : FlutterPlugin, MethodCallHandler {
       try {
         val value = block()
         main.post { result.success(value) }
-      } catch (e: FrameforgeError) {
+      } catch (e: ClipforgeError) {
         main.post { result.error(e.code, e.message, null) }
       } catch (e: Throwable) {
         val message = e.message ?: e.toString()
@@ -66,7 +66,7 @@ class FrameforgePlugin : FlutterPlugin, MethodCallHandler {
 
   private fun session(call: MethodCall): Mp4Encoder {
     val id = call.argument<Number>("session")?.toLong() ?: -1L
-    return sessions[id] ?: throw FrameforgeError(
+    return sessions[id] ?: throw ClipforgeError(
       "no_session", "The encoder session has ended.")
   }
 
@@ -114,7 +114,7 @@ class FrameforgePlugin : FlutterPlugin, MethodCallHandler {
 
       "finish" -> runOnWorker(result) {
         val id = call.argument<Number>("session")?.toLong() ?: -1L
-        val encoder = sessions.remove(id) ?: throw FrameforgeError(
+        val encoder = sessions.remove(id) ?: throw ClipforgeError(
           "no_session", "The encoder session has ended.")
         encoder.finish()
         mapOf(

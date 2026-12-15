@@ -1,5 +1,5 @@
+import 'package:clipforge/clipforge.dart';
 import 'package:flutter/material.dart';
-import 'package:frameforge/frameforge.dart';
 
 /// A square Arabic quote card: right-to-left text revealed word by word.
 VideoComposition arabicQuote() => VideoComposition(

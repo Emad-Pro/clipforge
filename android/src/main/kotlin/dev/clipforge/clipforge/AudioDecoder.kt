@@ -1,4 +1,4 @@
-package dev.frameforge.frameforge
+package dev.clipforge.clipforge
 
 import android.media.AudioFormat
 import android.media.MediaCodec
@@ -21,7 +21,7 @@ object AudioDecoder {
       try {
         extractor.setDataSource(path)
       } catch (e: Exception) {
-        throw FrameforgeError("decode_error",
+        throw ClipforgeError("decode_error",
           "Could not open the sound file: ${e.message ?: e}")
       }
       var track = -1
@@ -35,14 +35,14 @@ object AudioDecoder {
         }
       }
       if (track < 0 || format == null) {
-        throw FrameforgeError("decode_error", "The file has no sound track.")
+        throw ClipforgeError("decode_error", "The file has no sound track.")
       }
       extractor.selectTrack(track)
       val mime = format.getString(MediaFormat.KEY_MIME)!!
       val codec = try {
         MediaCodec.createDecoderByType(mime)
       } catch (e: Exception) {
-        throw FrameforgeError("decode_error", "This device cannot decode $mime.")
+        throw ClipforgeError("decode_error", "This device cannot decode $mime.")
       }
       try {
         codec.configure(format, null, null, 0)

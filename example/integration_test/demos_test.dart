@@ -1,9 +1,9 @@
 import 'dart:io';
 
+import 'package:clipforge/clipforge.dart';
+import 'package:clipforge_example/src/demos.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frameforge/frameforge.dart';
-import 'package:frameforge_example/src/demos.dart';
 import 'package:integration_test/integration_test.dart';
 
 /// Renders every demo of the gallery at full size and checks the files.

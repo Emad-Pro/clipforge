@@ -34,7 +34,7 @@ String _errorText(JSAny? error) {
 }
 
 /// Encodes video with the browser's WebCodecs and writes the MP4 in Dart.
-class WebCodecsBackend extends FrameforgeBackend {
+class WebCodecsBackend extends ClipforgeBackend {
   @override
   Future<String?> unsupportedReason() async {
     if (!_has('VideoEncoder') || !_has('VideoFrame')) {
@@ -185,7 +185,7 @@ class _WebSession implements EncoderSession {
   late final JSVideoEncoder _video;
   JSAudioEncoder? _audio;
   late final Mp4Muxer _muxer;
-  FrameforgeException? _error;
+  ClipforgeException? _error;
   final List<String> _warnings = <String>[];
   int _audioFramesSent = 0;
   int? _firstAudioTimestamp;
@@ -198,7 +198,7 @@ class _WebSession implements EncoderSession {
   }
 
   void _check() {
-    final FrameforgeException? error = _error;
+    final ClipforgeException? error = _error;
     if (error != null) throw error;
   }
 

@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:clipforge/clipforge.dart';
+import 'package:clipforge/src/audio/mixer.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frameforge/frameforge.dart';
-import 'package:frameforge/src/audio/mixer.dart';
 
 PcmAudio _tone({
   int rate = 48000,

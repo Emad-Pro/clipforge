@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:clipforge/clipforge.dart';
 import 'package:flutter/material.dart';
-import 'package:frameforge/frameforge.dart';
 
 /// A 16:9 logo sting with a sound track that is synthesised in Dart, so
 /// the example ships no audio files.
@@ -78,7 +78,7 @@ class _Sting extends StatelessWidget {
                   child: Opacity(
                     opacity: slide,
                     child: Text(
-                      'frameforge',
+                      'clipforge',
                       style: TextStyle(
                         fontSize: 64,
                         fontWeight: FontWeight.w300,

@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:clipforge/clipforge.dart';
+import 'package:clipforge/clipforge_backend.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frameforge/frameforge.dart';
-import 'package:frameforge/frameforge_backend.dart';
 
 import 'support/fake_backend.dart';
 
@@ -33,7 +33,7 @@ void main() {
 
   setUp(() {
     backend = FakeBackend();
-    FrameforgeBackend.instance = backend;
+    ClipforgeBackend.instance = backend;
   });
 
   testWidgets('renders every frame in order with the right pixels', (
@@ -134,7 +134,7 @@ void main() {
   });
 
   testWidgets('reports an unsupported platform', (WidgetTester tester) async {
-    FrameforgeBackend.instance = FakeBackend(unsupported: 'no encoder here');
+    ClipforgeBackend.instance = FakeBackend(unsupported: 'no encoder here');
     final Object? error = await _run<Object?>(tester, () async {
       try {
         await VideoRenderer.render(_counter(),
@@ -145,14 +145,14 @@ void main() {
       return null;
     });
     expect(error, isA<UnsupportedPlatformException>());
-    expect((error! as FrameforgeException).message, 'no encoder here');
+    expect((error! as ClipforgeException).message, 'no encoder here');
   });
 
   testWidgets('an encoder failure cancels the session', (
     WidgetTester tester,
   ) async {
     backend = FakeBackend(failAtFrame: 3);
-    FrameforgeBackend.instance = backend;
+    ClipforgeBackend.instance = backend;
     final Object? error = await _run<Object?>(tester, () async {
       try {
         await VideoRenderer.render(_counter(),
@@ -285,7 +285,7 @@ void main() {
         samples: Float32List(44100 * 2),
       ),
     );
-    FrameforgeBackend.instance = backend;
+    ClipforgeBackend.instance = backend;
     final AudioSource mp3 = AudioSource.bytes(Uint8List(10), extension: 'mp3');
     await _run(
       tester,

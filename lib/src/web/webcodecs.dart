@@ -1,4 +1,4 @@
-// Minimal bindings for the parts of WebCodecs and Web Audio that frameforge
+// Minimal bindings for the parts of WebCodecs and Web Audio that clipforge
 // uses. They are written here, rather than taken from package:web, because
 // package:web does not cover AudioEncoder and AudioData.
 // ignore_for_file: public_member_api_docs

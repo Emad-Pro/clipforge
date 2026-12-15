@@ -147,14 +147,14 @@ abstract class EncoderSession {
 
 /// Encodes video and decodes sound for one platform.
 ///
-/// frameforge picks the right backend by itself. Replace [instance] to use
+/// clipforge picks the right backend by itself. Replace [instance] to use
 /// your own, for example a fake in tests or an encoder for a platform that
-/// frameforge does not support.
-abstract class FrameforgeBackend {
+/// clipforge does not support.
+abstract class ClipforgeBackend {
   /// The backend used by the renderer.
-  static FrameforgeBackend get instance => _instance ??= createDefaultBackend();
-  static set instance(FrameforgeBackend value) => _instance = value;
-  static FrameforgeBackend? _instance;
+  static ClipforgeBackend get instance => _instance ??= createDefaultBackend();
+  static set instance(ClipforgeBackend value) => _instance = value;
+  static ClipforgeBackend? _instance;
 
   /// Whether this device can encode video, and why not.
   ///

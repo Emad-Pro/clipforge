@@ -1,9 +1,9 @@
-#ifndef FLUTTER_PLUGIN_FRAMEFORGE_COLOR_CONVERT_H_
-#define FLUTTER_PLUGIN_FRAMEFORGE_COLOR_CONVERT_H_
+#ifndef FLUTTER_PLUGIN_CLIPFORGE_COLOR_CONVERT_H_
+#define FLUTTER_PLUGIN_CLIPFORGE_COLOR_CONVERT_H_
 
 #include <cstdint>
 
-namespace frameforge {
+namespace clipforge {
 
 // Converts premultiplied RGBA (opaque frames, as the renderer produces) to
 // NV12 with BT.709 limited-range coefficients. Each 2x2 block of pixels
@@ -14,6 +14,6 @@ namespace frameforge {
 void RgbaToNv12(const uint8_t* rgba, int width, int height, uint8_t* y,
                 uint8_t* uv);
 
-}  // namespace frameforge
+}  // namespace clipforge
 
-#endif  // FLUTTER_PLUGIN_FRAMEFORGE_COLOR_CONVERT_H_
+#endif  // FLUTTER_PLUGIN_CLIPFORGE_COLOR_CONVERT_H_

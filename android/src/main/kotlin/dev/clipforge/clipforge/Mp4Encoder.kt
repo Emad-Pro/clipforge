@@ -1,4 +1,4 @@
-package dev.frameforge.frameforge
+package dev.clipforge.clipforge
 
 import android.media.MediaCodec
 import android.media.MediaCodecInfo
@@ -34,7 +34,7 @@ data class EncoderConfig(
         videoBitrate = call.argument<Number>("videoBitrate")?.toInt() ?: 8_000_000,
         keyframeInterval = call.argument<Number>("keyframeInterval")?.toInt() ?: 60,
         hardware = call.argument<Boolean>("hardwareAcceleration") ?: true,
-        path = call.argument<String>("outputPath") ?: throw FrameforgeError(
+        path = call.argument<String>("outputPath") ?: throw ClipforgeError(
           "invalid_args", "outputPath is required."),
         sampleRate = (audio?.get("sampleRate") as Number?)?.toInt(),
         channels = (audio?.get("channels") as Number?)?.toInt() ?: 2,
@@ -76,7 +76,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
   init {
     if (config.width <= 0 || config.height <= 0 ||
       config.width % 2 != 0 || config.height % 2 != 0) {
-      throw FrameforgeError("invalid_args",
+      throw ClipforgeError("invalid_args",
         "Width and height must be positive even numbers.")
     }
     File(config.path).parentFile?.mkdirs()
@@ -121,7 +121,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
         caps.videoCapabilities.isSizeSupported(config.width, config.height)
     }.sortedBy { codec -> if (isHardware(codec) == config.hardware) 0 else 1 }
     if (candidates.isEmpty()) {
-      throw FrameforgeError("unsupported_size",
+      throw ClipforgeError("unsupported_size",
         "No H.264 encoder on this device takes ${config.width}x${config.height}.")
     }
     var last: Throwable? = null
@@ -141,7 +141,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
         }
       }
     }
-    throw FrameforgeError("encoder_error",
+    throw ClipforgeError("encoder_error",
       "Could not start an H.264 encoder: ${last?.message ?: last}")
   }
 
@@ -187,7 +187,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
       codec.start()
     } catch (e: Exception) {
       codec.release()
-      throw FrameforgeError("encoder_error",
+      throw ClipforgeError("encoder_error",
         "Could not start the AAC encoder: ${e.message ?: e}")
     }
     return codec
@@ -199,7 +199,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
   fun addFrame(rgba: ByteArray, index: Long) {
     val expected = config.width * config.height * 4
     if (rgba.size != expected) {
-      throw FrameforgeError("invalid_args",
+      throw ClipforgeError("invalid_args",
         "Frame $index has ${rgba.size} bytes; expected $expected.")
     }
     var input: Int
@@ -209,7 +209,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
       drain(video, isVideo = true, endOfStream = false)
     }
     val image = video.getInputImage(input)
-      ?: throw FrameforgeError("encoder_error", "The encoder gave no input image.")
+      ?: throw ClipforgeError("encoder_error", "The encoder gave no input image.")
     writeYuv(rgba, image)
     lastVideoPts = frameTime(index)
     video.queueInputBuffer(input, 0, config.width * config.height * 3 / 2,
@@ -275,7 +275,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
   private fun clamp(v: Int): Int = if (v < 0) 0 else if (v > 255) 255 else v
 
   fun addAudio(pcm: ByteArray) {
-    val codec = audio ?: throw FrameforgeError("invalid_args",
+    val codec = audio ?: throw ClipforgeError("invalid_args",
       "The encoder has no sound track.")
     val frameBytes = config.channels * 2
     var offset = 0
@@ -305,7 +305,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
         index == MediaCodec.INFO_TRY_AGAIN_LATER -> if (!endOfStream) return
         index == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
           if (muxerStarted) {
-            throw FrameforgeError("encoder_error", "The encoder changed format.")
+            throw ClipforgeError("encoder_error", "The encoder changed format.")
           }
           if (isVideo) videoTrack = muxer.addTrack(codec.outputFormat)
           else audioTrack = muxer.addTrack(codec.outputFormat)
@@ -372,7 +372,7 @@ class Mp4Encoder(private val config: EncoderConfig) {
       while (!videoDone) drain(video, isVideo = true, endOfStream = true)
       audio?.let { codec -> while (!audioDone) drain(codec, isVideo = false, endOfStream = true) }
       if (!muxerStarted) {
-        throw FrameforgeError("encoder_error", "The encoder produced no output.")
+        throw ClipforgeError("encoder_error", "The encoder produced no output.")
       }
       muxer.stop()
     } catch (e: Throwable) {

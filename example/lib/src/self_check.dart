@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:clipforge/clipforge.dart';
+import 'package:clipforge/clipforge_backend.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:frameforge/frameforge.dart';
-import 'package:frameforge/frameforge_backend.dart';
 
 /// One line of the self-check report.
 class CheckLine {
@@ -15,13 +15,13 @@ class CheckLine {
 
 /// Renders a short video with sound on this device and checks the file.
 ///
-/// Each line is also printed with a `FRAMEFORGE_CHECK` prefix, so that a
+/// Each line is also printed with a `CLIPFORGE_CHECK` prefix, so that a
 /// script driving a browser can read the result from the console.
 Future<List<CheckLine>> runSelfCheck() async {
   final List<CheckLine> lines = <CheckLine>[];
   void add(bool ok, String text) {
     lines.add(CheckLine(ok, text));
-    debugPrint('FRAMEFORGE_CHECK ${ok ? 'PASS' : 'FAIL'} $text');
+    debugPrint('CLIPFORGE_CHECK ${ok ? 'PASS' : 'FAIL'} $text');
   }
 
   try {
@@ -80,7 +80,7 @@ Future<List<CheckLine>> runSelfCheck() async {
       'Sound track: $audio',
     );
 
-    final PcmAudio pcm = await FrameforgeBackend.instance.decodeAudio(
+    final PcmAudio pcm = await ClipforgeBackend.instance.decodeAudio(
       AudioInput(bytes: result.bytes, extension: 'mp4'),
     );
     final int from = pcm.sampleRate ~/ 4;
@@ -113,7 +113,7 @@ Future<List<CheckLine>> runSelfCheck() async {
     add(false, 'Error: $e');
   }
   final bool passed = lines.every((CheckLine l) => l.ok);
-  debugPrint('FRAMEFORGE_CHECK_DONE ${passed ? 'PASS' : 'FAIL'}');
+  debugPrint('CLIPFORGE_CHECK_DONE ${passed ? 'PASS' : 'FAIL'}');
   return lines;
 }
 

@@ -26,7 +26,7 @@ struct WriterConfig {
     videoBitrate = int("videoBitrate", 8_000_000)
     keyframeInterval = int("keyframeInterval", 60)
     guard let path = args["outputPath"] as? String else {
-      throw FrameforgeError(code: "invalid_args", message: "outputPath is required.")
+      throw ClipforgeError(code: "invalid_args", message: "outputPath is required.")
     }
     self.path = path
     let audio = args["audio"] as? [String: Any]
@@ -34,7 +34,7 @@ struct WriterConfig {
     channels = (audio?["channels"] as? NSNumber)?.intValue ?? 2
     audioBitrate = (audio?["bitrate"] as? NSNumber)?.intValue ?? 128_000
     if width <= 0 || height <= 0 || width % 2 != 0 || height % 2 != 0 {
-      throw FrameforgeError(
+      throw ClipforgeError(
         code: "invalid_args", message: "Width and height must be positive even numbers.")
     }
   }
@@ -68,7 +68,7 @@ final class Mp4Writer {
     do {
       writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
     } catch {
-      throw FrameforgeError(code: "io_error", message: "Could not create the file: \(error)")
+      throw ClipforgeError(code: "io_error", message: "Could not create the file: \(error)")
     }
 
     let compression: [String: Any] = [
@@ -90,7 +90,7 @@ final class Mp4Writer {
       ],
     ]
     guard writer.canApply(outputSettings: videoSettings, forMediaType: .video) else {
-      throw FrameforgeError(
+      throw ClipforgeError(
         code: "unsupported_size",
         message: "This device cannot encode H.264 at \(config.width)x\(config.height).")
     }
@@ -132,21 +132,21 @@ final class Mp4Writer {
         allocator: kCFAllocatorDefault, asbd: &description, layoutSize: 0, layout: nil,
         magicCookieSize: 0, magicCookie: nil, extensions: nil, formatDescriptionOut: &format)
       guard status == noErr, let format = format else {
-        throw FrameforgeError(code: "encoder_error", message: "Could not describe the sound (\(status)).")
+        throw ClipforgeError(code: "encoder_error", message: "Could not describe the sound (\(status)).")
       }
       audioFormat = format
     }
 
     guard writer.startWriting() else {
-      throw FrameforgeError(
+      throw ClipforgeError(
         code: "encoder_error",
         message: "Could not start writing: \(writer.error?.localizedDescription ?? "unknown")")
     }
     writer.startSession(atSourceTime: .zero)
   }
 
-  private func failure(_ what: String) -> FrameforgeError {
-    FrameforgeError(
+  private func failure(_ what: String) -> ClipforgeError {
+    ClipforgeError(
       code: "encoder_error",
       message: "\(what): \(writer.error?.localizedDescription ?? "status \(writer.status.rawValue)")")
   }
@@ -181,7 +181,7 @@ final class Mp4Writer {
       try pump()
       if !condition() { return }
       if Date() > deadline {
-        throw FrameforgeError(code: "encoder_error", message: "The encoder stopped taking data.")
+        throw ClipforgeError(code: "encoder_error", message: "The encoder stopped taking data.")
       }
       Thread.sleep(forTimeInterval: 0.002)
     }
@@ -190,7 +190,7 @@ final class Mp4Writer {
   func addFrame(_ data: Data, index: Int64) throws {
     let expected = config.width * config.height * 4
     guard data.count == expected else {
-      throw FrameforgeError(
+      throw ClipforgeError(
         code: "invalid_args", message: "Frame \(index) has \(data.count) bytes; expected \(expected).")
     }
     guard let pool = adaptor.pixelBufferPool else { throw failure("No pixel buffer pool") }
@@ -216,7 +216,7 @@ final class Mp4Writer {
     }
     CVPixelBufferUnlockBaseAddress(buffer, [])
     guard status == kvImageNoError else {
-      throw FrameforgeError(code: "encoder_error", message: "Could not convert frame \(index) (\(status)).")
+      throw ClipforgeError(code: "encoder_error", message: "Could not convert frame \(index) (\(status)).")
     }
 
     pendingVideo.append((buffer, CMTime(value: index, timescale: config.fps)))
@@ -228,7 +228,7 @@ final class Mp4Writer {
 
   func addAudio(_ data: Data) throws {
     guard let format = audioFormat, let rate = config.sampleRate else {
-      throw FrameforgeError(code: "invalid_args", message: "The encoder has no sound track.")
+      throw ClipforgeError(code: "invalid_args", message: "The encoder has no sound track.")
     }
     let frameBytes = config.channels * 2
     let frames = data.count / frameBytes
@@ -241,14 +241,14 @@ final class Mp4Writer {
       blockAllocator: kCFAllocatorDefault, customBlockSource: nil, offsetToData: 0,
       dataLength: length, flags: kCMBlockBufferAssureMemoryNowFlag, blockBufferOut: &block)
     guard status == noErr, let block = block else {
-      throw FrameforgeError(code: "encoder_error", message: "Could not allocate sound (\(status)).")
+      throw ClipforgeError(code: "encoder_error", message: "Could not allocate sound (\(status)).")
     }
     status = data.withUnsafeBytes { raw in
       CMBlockBufferReplaceDataBytes(
         with: raw.baseAddress!, blockBuffer: block, offsetIntoDestination: 0, dataLength: length)
     }
     guard status == noErr else {
-      throw FrameforgeError(code: "encoder_error", message: "Could not copy sound (\(status)).")
+      throw ClipforgeError(code: "encoder_error", message: "Could not copy sound (\(status)).")
     }
     var sample: CMSampleBuffer?
     status = CMAudioSampleBufferCreateReadyWithPacketDescriptions(
@@ -257,7 +257,7 @@ final class Mp4Writer {
       presentationTimeStamp: CMTime(value: audioFrames, timescale: CMTimeScale(rate)),
       packetDescriptions: nil, sampleBufferOut: &sample)
     guard status == noErr, let sample = sample else {
-      throw FrameforgeError(code: "encoder_error", message: "Could not wrap sound (\(status)).")
+      throw ClipforgeError(code: "encoder_error", message: "Could not wrap sound (\(status)).")
     }
     audioFrames += Int64(frames)
     pendingAudio.append(sample)

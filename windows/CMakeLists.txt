@@ -3,16 +3,16 @@
 # the plugin to fail to compile for some customers of the plugin.
 cmake_minimum_required(VERSION 3.14)
 
-set(PROJECT_NAME "frameforge")
+set(PROJECT_NAME "clipforge")
 project(${PROJECT_NAME} LANGUAGES CXX)
 
 cmake_policy(VERSION 3.14...3.25)
 
-set(PLUGIN_NAME "frameforge_plugin")
+set(PLUGIN_NAME "clipforge_plugin")
 
 list(APPEND PLUGIN_SOURCES
-  "frameforge_plugin.cpp"
-  "frameforge_plugin.h"
+  "clipforge_plugin.cpp"
+  "clipforge_plugin.h"
   "mf_encoder.cpp"
   "mf_encoder.h"
   "mf_audio_decoder.cpp"
@@ -22,8 +22,8 @@ list(APPEND PLUGIN_SOURCES
 )
 
 add_library(${PLUGIN_NAME} SHARED
-  "include/frameforge/frameforge_plugin_c_api.h"
-  "frameforge_plugin_c_api.cpp"
+  "include/clipforge/clipforge_plugin_c_api.h"
+  "clipforge_plugin_c_api.cpp"
   ${PLUGIN_SOURCES}
 )
 
@@ -43,7 +43,7 @@ target_link_libraries(${PLUGIN_NAME} PRIVATE
   mfuuid
 )
 
-set(frameforge_bundled_libraries
+set(clipforge_bundled_libraries
   ""
   PARENT_SCOPE
 )

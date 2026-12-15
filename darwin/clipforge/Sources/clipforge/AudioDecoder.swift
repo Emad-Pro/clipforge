@@ -14,13 +14,13 @@ enum AudioDecoder {
   static func decode(path: String) throws -> DecodedAudio {
     let asset = AVURLAsset(url: URL(fileURLWithPath: path))
     guard let track = asset.tracks(withMediaType: .audio).first else {
-      throw FrameforgeError(code: "decode_error", message: "The file has no sound track.")
+      throw ClipforgeError(code: "decode_error", message: "The file has no sound track.")
     }
     let reader: AVAssetReader
     do {
       reader = try AVAssetReader(asset: asset)
     } catch {
-      throw FrameforgeError(code: "decode_error", message: "Could not open the sound file: \(error)")
+      throw ClipforgeError(code: "decode_error", message: "Could not open the sound file: \(error)")
     }
     let output = AVAssetReaderTrackOutput(
       track: track,
@@ -33,11 +33,11 @@ enum AudioDecoder {
       ])
     output.alwaysCopiesSampleData = false
     guard reader.canAdd(output) else {
-      throw FrameforgeError(code: "decode_error", message: "This sound cannot be decoded.")
+      throw ClipforgeError(code: "decode_error", message: "This sound cannot be decoded.")
     }
     reader.add(output)
     guard reader.startReading() else {
-      throw FrameforgeError(
+      throw ClipforgeError(
         code: "decode_error",
         message: "Could not decode the sound: \(reader.error?.localizedDescription ?? "unknown")")
     }
@@ -62,12 +62,12 @@ enum AudioDecoder {
       if status == noErr { data.append(chunk) }
     }
     if reader.status == .failed {
-      throw FrameforgeError(
+      throw ClipforgeError(
         code: "decode_error",
         message: "Could not decode the sound: \(reader.error?.localizedDescription ?? "unknown")")
     }
     guard sampleRate > 0, channels > 0 else {
-      throw FrameforgeError(code: "decode_error", message: "The sound track is empty.")
+      throw ClipforgeError(code: "decode_error", message: "The sound track is empty.")
     }
     let frameBytes = channels * 2
     if data.count % frameBytes != 0 {

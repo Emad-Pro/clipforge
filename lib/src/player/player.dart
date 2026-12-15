@@ -178,7 +178,7 @@ class _VideoCompositionPlayerState extends State<VideoCompositionPlayer>
       FlutterError.reportError(FlutterErrorDetails(
         exception: error,
         stack: stack,
-        library: 'frameforge',
+        library: 'clipforge',
         context: ErrorDescription('while loading the fonts of a composition'),
       ));
       done();

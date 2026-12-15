@@ -1,5 +1,5 @@
-name: frameforge_example
-description: "A gallery of frameforge compositions: preview them, render them to MP4."
+name: clipforge_example
+description: "A gallery of clipforge compositions: preview them, render them to MP4."
 publish_to: 'none'
 
 environment:
@@ -8,7 +8,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  frameforge:
+  clipforge:
     path: ../
   path_provider: ^2.1.5
   web: ^1.1.0

@@ -4,7 +4,7 @@
 // debug builds of the app.
 #pragma optimize("gt", on)
 
-namespace frameforge {
+namespace clipforge {
 
 namespace {
 
@@ -60,6 +60,6 @@ void RgbaToNv12(const uint8_t* rgba, int width, int height, uint8_t* y,
   }
 }
 
-}  // namespace frameforge
+}  // namespace clipforge
 
 #pragma optimize("", on)

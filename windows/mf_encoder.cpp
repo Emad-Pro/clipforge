@@ -12,7 +12,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace frameforge {
+namespace clipforge {
 
 namespace {
 
@@ -332,4 +332,4 @@ void MfEncoder::Cancel() {
   }
 }
 
-}  // namespace frameforge
+}  // namespace clipforge

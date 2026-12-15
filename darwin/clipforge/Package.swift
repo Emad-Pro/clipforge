@@ -3,18 +3,18 @@
 import PackageDescription
 
 let package = Package(
-  name: "frameforge",
+  name: "clipforge",
   platforms: [
     .iOS("13.0"),
     .macOS("10.15"),
   ],
   products: [
-    .library(name: "frameforge", targets: ["frameforge"])
+    .library(name: "clipforge", targets: ["clipforge"])
   ],
   dependencies: [],
   targets: [
     .target(
-      name: "frameforge",
+      name: "clipforge",
       dependencies: [],
       resources: [
         .process("Resources")

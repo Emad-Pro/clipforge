@@ -5,7 +5,7 @@
 //
 // `flutter test --platform chrome` cannot drive WebCodecs reliably, so this
 // script serves the built app, opens it with ?selfcheck through the Chrome
-// DevTools Protocol, and relays the FRAMEFORGE_CHECK lines from the console.
+// DevTools Protocol, and relays the CLIPFORGE_CHECK lines from the console.
 // Exits 0 when every check passes. Needs Node 22+ (built-in WebSocket).
 
 import { spawn } from 'node:child_process';
@@ -77,8 +77,8 @@ ws.onmessage = (event) => {
   const msg = JSON.parse(event.data);
   if (msg.method === 'Runtime.consoleAPICalled') {
     const text = msg.params.args.map((a) => a.value ?? a.description ?? '').join(' ');
-    if (text.includes('FRAMEFORGE_CHECK')) console.log(text);
-    if (text.startsWith('FRAMEFORGE_CHECK_DONE')) finish(text.endsWith('PASS') ? 0 : 1);
+    if (text.includes('CLIPFORGE_CHECK')) console.log(text);
+    if (text.startsWith('CLIPFORGE_CHECK_DONE')) finish(text.endsWith('PASS') ? 0 : 1);
   } else if (msg.method === 'Runtime.exceptionThrown') {
     console.log('EXCEPTION', msg.params.exceptionDetails.exception?.description ??
       msg.params.exceptionDetails.text);

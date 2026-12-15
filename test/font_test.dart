@@ -1,11 +1,11 @@
 import 'dart:io';
 
+import 'package:clipforge/clipforge.dart';
+import 'package:clipforge/clipforge_backend.dart';
+import 'package:clipforge/src/fonts/video_font.dart' show checkFontBytes;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frameforge/frameforge.dart';
-import 'package:frameforge/frameforge_backend.dart';
-import 'package:frameforge/src/fonts/video_font.dart' show checkFontBytes;
 
 import 'support/fake_backend.dart';
 
@@ -142,7 +142,7 @@ void main() {
     late FakeBackend backend;
     setUp(() {
       backend = FakeBackend();
-      FrameforgeBackend.instance = backend;
+      ClipforgeBackend.instance = backend;
     });
 
     testWidgets('draws text with a font loaded at run time', (
@@ -150,7 +150,7 @@ void main() {
     ) async {
       Future<Uint8List> firstFrame(VideoComposition c) async {
         backend = FakeBackend();
-        FrameforgeBackend.instance = backend;
+        ClipforgeBackend.instance = backend;
         await tester.runAsync(
           () => VideoRenderer.render(c, output: const RenderOutput.memory()),
         );

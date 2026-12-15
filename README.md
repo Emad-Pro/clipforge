@@ -1,15 +1,15 @@
-# frameforge
+# clipforge
 
-[![pub package](https://img.shields.io/pub/v/frameforge.svg)](https://pub.dev/packages/frameforge)
-[![pub points](https://img.shields.io/pub/points/frameforge)](https://pub.dev/packages/frameforge/score)
-[![CI](https://github.com/Emad-Pro/frameforge/actions/workflows/ci.yml/badge.svg)](https://github.com/Emad-Pro/frameforge/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/clipforge.svg)](https://pub.dev/packages/clipforge)
+[![pub points](https://img.shields.io/pub/points/clipforge)](https://pub.dev/packages/clipforge/score)
+[![CI](https://github.com/Emad-Pro/clipforge/actions/workflows/ci.yml/badge.svg)](https://github.com/Emad-Pro/clipforge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Render Flutter widgets into real MP4 videos, on the device. Describe a video
 with widgets, preview it live, and export H.264 + AAC through the platform's
 own encoder. No FFmpeg, no server, no screen recording.
 
-![Frames from the example app, each one a Flutter widget tree](https://raw.githubusercontent.com/Emad-Pro/frameforge/main/doc/hero.png)
+![Frames from the example app, each one a Flutter widget tree](https://raw.githubusercontent.com/Emad-Pro/clipforge/main/doc/hero.png)
 
 ```dart
 final composition = VideoComposition(
@@ -29,7 +29,7 @@ final result = await VideoRenderer.render(
 );
 ```
 
-## Why frameforge
+## Why clipforge
 
 - **Widgets are the timeline.** Every frame is a normal widget tree built from
   a frame number, so text, layouts, `CustomPaint`, images, shaders and your own
@@ -38,7 +38,7 @@ final result = await VideoRenderer.render(
   clock. The same composition gives the same video on every run and every
   device, however slow the device is.
 - **Small apps stay small.** The encoder is the one already in the operating
-  system or the browser. frameforge adds no native video library to your app.
+  system or the browser. clipforge adds no native video library to your app.
 - **Sound included.** Mix music and effects with start, trim, volume, fades and
   looping. WAV is decoded in Dart; MP3, AAC and M4A use the platform decoder.
 - **Any font, at run time.** Load brand or user fonts from a file, bytes or a
@@ -65,7 +65,7 @@ messaging apps and in video editors.
 ## Install
 
 ```sh
-flutter pub add frameforge
+flutter pub add clipforge
 ```
 
 Rendering into the app's own directories needs no permissions and no platform
@@ -294,7 +294,7 @@ A hold that is never released fails the render after
 
 ### Errors
 
-Every failure is a `FrameforgeException`, a sealed class:
+Every failure is a `ClipforgeException`, a sealed class:
 
 | Exception | When |
 | --- | --- |
@@ -340,7 +340,7 @@ quality settings, progress with cancel, and saving or downloading the result.
 
 ## العربية
 
-**frameforge** بتحوّل أي Widget في Flutter لفيديو MP4 حقيقي على الجهاز نفسه،
+**clipforge** بتحوّل أي Widget في Flutter لفيديو MP4 حقيقي على الجهاز نفسه،
 من غير FFmpeg ولا سيرفر ولا تسجيل شاشة. بتوصف الفيديو بالـ widgets اللي
 بتكتبها كل يوم، وتشوفه لايف جوه التطبيق، وبعدين تصدّره بالـ encoder الموجود
 أصلاً في النظام. شغالة حالياً على Android وWindows والويب، وiOS وmacOS جايين في إصدار قريب.

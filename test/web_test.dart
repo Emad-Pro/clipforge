@@ -4,10 +4,10 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:clipforge/clipforge.dart';
+import 'package:clipforge/clipforge_backend.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frameforge/frameforge.dart';
-import 'package:frameforge/frameforge_backend.dart';
 
 Uint8List _toneWav() {
   const int rate = 44100;
@@ -52,7 +52,7 @@ void main() {
 
     // The browser decodes its own file back.
     final PcmAudio? pcm = await tester.runAsync(
-      () => FrameforgeBackend.instance.decodeAudio(
+      () => ClipforgeBackend.instance.decodeAudio(
         AudioInput(bytes: result.bytes, extension: 'mp4'),
       ),
     );

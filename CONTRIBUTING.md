@@ -19,7 +19,7 @@ can send.
 
 Dart decides everything it can: frame timing, mixing, validation and errors.
 The native code only encodes frames and sound and decodes compressed audio,
-through the methods of `dev.frameforge/encoder`.
+through the methods of `dev.clipforge/encoder`.
 
 ## Making a change
 

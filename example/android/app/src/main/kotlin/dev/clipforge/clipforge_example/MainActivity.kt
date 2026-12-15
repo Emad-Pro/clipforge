@@ -1,4 +1,4 @@
-package dev.frameforge.frameforge_example
+package dev.clipforge.clipforge_example
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -10,8 +10,7 @@ import 'wav.dart';
 /// Reads and decodes [source] into samples.
 ///
 /// WAV is decoded here; other formats go to [backend].
-Future<PcmAudio> loadAudio(
-    AudioSource source, FrameforgeBackend backend) async {
+Future<PcmAudio> loadAudio(AudioSource source, ClipforgeBackend backend) async {
   try {
     switch (source) {
       case AssetAudioSource(:final String key, :final AssetBundle? bundle):
@@ -32,7 +31,7 @@ Future<PcmAudio> loadAudio(
     throw AudioDecodeException(e.message, source: source.describe);
   } on FormatException catch (e) {
     throw AudioDecodeException(e.message, source: source.describe);
-  } on FrameforgeException {
+  } on ClipforgeException {
     rethrow;
   } catch (e) {
     throw AudioDecodeException('$e', source: source.describe);
@@ -42,7 +41,7 @@ Future<PcmAudio> loadAudio(
 Future<PcmAudio> _decodeBytes(
   Uint8List bytes,
   String? extension,
-  FrameforgeBackend backend,
+  ClipforgeBackend backend,
 ) async {
   if (looksLikeWav(bytes)) return decodeWav(bytes);
   return backend.decodeAudio(AudioInput(bytes: bytes, extension: extension));

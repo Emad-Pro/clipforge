@@ -1,11 +1,11 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:clipforge/clipforge.dart';
+import 'package:clipforge/clipforge_backend.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frameforge/frameforge.dart';
-import 'package:frameforge/frameforge_backend.dart';
 import 'package:integration_test/integration_test.dart';
 
 /// One second of a 440 Hz tone, as a WAV file.
@@ -59,7 +59,7 @@ void main() {
   });
 
   testWidgets('renders a silent MP4 to a file', (WidgetTester tester) async {
-    final String path = _tempFile('frameforge_silent.mp4');
+    final String path = _tempFile('clipforge_silent.mp4');
     final RenderResult result = await VideoRenderer.render(
       _composition(),
       output: RenderOutput.file(path),
@@ -105,9 +105,9 @@ void main() {
     expect(audio.duration.inMilliseconds, closeTo(2000, 100));
 
     // Decode the AAC back: silence first, then the tone, then silence.
-    final String path = _tempFile('frameforge_sound.mp4');
+    final String path = _tempFile('clipforge_sound.mp4');
     await File(path).writeAsBytes(result.bytes!);
-    final PcmAudio pcm = await FrameforgeBackend.instance.decodeAudio(
+    final PcmAudio pcm = await ClipforgeBackend.instance.decodeAudio(
       AudioInput(path: path),
     );
     final PcmAudio stereo = pcm.toStereo(48000);
@@ -125,7 +125,7 @@ void main() {
   });
 
   testWidgets('cancel deletes the partial file', (WidgetTester tester) async {
-    final String path = _tempFile('frameforge_cancel.mp4');
+    final String path = _tempFile('clipforge_cancel.mp4');
     final RenderJob job = VideoRenderer.start(
       _composition(),
       output: RenderOutput.file(path),

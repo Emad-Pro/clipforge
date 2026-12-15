@@ -1,5 +1,5 @@
-#ifndef FLUTTER_PLUGIN_FRAMEFORGE_PLUGIN_H_
-#define FLUTTER_PLUGIN_FRAMEFORGE_PLUGIN_H_
+#ifndef FLUTTER_PLUGIN_CLIPFORGE_PLUGIN_H_
+#define FLUTTER_PLUGIN_CLIPFORGE_PLUGIN_H_
 
 #include <flutter/method_channel.h>
 #include <flutter/plugin_registrar_windows.h>
@@ -16,7 +16,7 @@
 
 #include "mf_encoder.h"
 
-namespace frameforge {
+namespace clipforge {
 
 // Runs tasks one after another on a thread with COM and Media Foundation.
 class MediaThread {
@@ -46,15 +46,15 @@ class MediaThread {
   std::thread thread_;
 };
 
-class FrameforgePlugin : public flutter::Plugin {
+class ClipforgePlugin : public flutter::Plugin {
  public:
   static void RegisterWithRegistrar(flutter::PluginRegistrarWindows* registrar);
 
-  explicit FrameforgePlugin(flutter::PluginRegistrarWindows* registrar);
-  ~FrameforgePlugin() override;
+  explicit ClipforgePlugin(flutter::PluginRegistrarWindows* registrar);
+  ~ClipforgePlugin() override;
 
-  FrameforgePlugin(const FrameforgePlugin&) = delete;
-  FrameforgePlugin& operator=(const FrameforgePlugin&) = delete;
+  ClipforgePlugin(const ClipforgePlugin&) = delete;
+  ClipforgePlugin& operator=(const ClipforgePlugin&) = delete;
 
  private:
   using Result = flutter::MethodResult<flutter::EncodableValue>;
@@ -85,6 +85,6 @@ class FrameforgePlugin : public flutter::Plugin {
   MediaThread media_;
 };
 
-}  // namespace frameforge
+}  // namespace clipforge
 
-#endif  // FLUTTER_PLUGIN_FRAMEFORGE_PLUGIN_H_
+#endif  // FLUTTER_PLUGIN_CLIPFORGE_PLUGIN_H_

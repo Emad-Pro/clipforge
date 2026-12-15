@@ -1,12 +1,12 @@
-name: frameforge
+name: clipforge
 description: >-
   Render Flutter widgets into real MP4 videos, on the device. Frame-accurate
   timeline API, audio mixing, run-time fonts and a live preview player.
   Android, Windows and the web, with no FFmpeg.
 version: 0.1.0
-repository: https://github.com/Emad-Pro/frameforge
-issue_tracker: https://github.com/Emad-Pro/frameforge/issues
-documentation: https://github.com/Emad-Pro/frameforge#readme
+repository: https://github.com/Emad-Pro/clipforge
+issue_tracker: https://github.com/Emad-Pro/clipforge/issues
+documentation: https://github.com/Emad-Pro/clipforge#readme
 
 topics:
   - video
@@ -38,10 +38,10 @@ flutter:
   plugin:
     platforms:
       android:
-        package: dev.frameforge.frameforge
-        pluginClass: FrameforgePlugin
+        package: dev.clipforge.clipforge
+        pluginClass: ClipforgePlugin
       windows:
-        pluginClass: FrameforgePluginCApi
+        pluginClass: ClipforgePluginCApi
       web:
-        pluginClass: FrameforgeWeb
-        fileName: src/web/frameforge_web.dart
+        pluginClass: ClipforgeWeb
+        fileName: src/web/clipforge_web.dart

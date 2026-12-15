@@ -1,13 +1,13 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-/// Whether this platform has a file system that frameforge can write to.
+/// Whether this platform has a file system that clipforge can write to.
 const bool kHasFileSystem = true;
 
 /// A new path in the temporary folder, ending in [extension].
 String tempPath(String extension) =>
     '${Directory.systemTemp.path}${Platform.pathSeparator}'
-    'frameforge_${DateTime.now().microsecondsSinceEpoch}.$extension';
+    'clipforge_${DateTime.now().microsecondsSinceEpoch}.$extension';
 
 /// The whole content of the file at [path].
 Future<Uint8List> readBytes(String path) => File(path).readAsBytes();

@@ -2,7 +2,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 import 'dart:typed_data';
 
-/// Whether this platform has a file system that frameforge can write to.
+/// Whether this platform has a file system that clipforge can write to.
 const bool kHasFileSystem = false;
 
 Never _noFiles() => throw UnsupportedError(

@@ -1,11 +1,11 @@
-/// The encoder layer under frameforge's renderer.
+/// The encoder layer under clipforge's renderer.
 ///
 /// Most apps never need this library. Use it to replace the encoder, for
-/// example with a fake in tests, or to bring frameforge to a platform it
+/// example with a fake in tests, or to bring clipforge to a platform it
 /// does not support yet:
 ///
 /// ```dart
-/// FrameforgeBackend.instance = MyLinuxBackend();
+/// ClipforgeBackend.instance = MyLinuxBackend();
 /// ```
 library;
 

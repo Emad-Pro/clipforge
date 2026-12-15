@@ -1,4 +1,4 @@
-/// Base class of every error that frameforge throws on purpose.
+/// Base class of every error that clipforge throws on purpose.
 ///
 /// Catch it to handle all of them, or catch one of the subclasses:
 ///
@@ -7,12 +7,12 @@
 ///   await VideoRenderer.render(composition, output: output);
 /// } on RenderCancelledException {
 ///   // The user pressed cancel.
-/// } on FrameforgeException catch (e) {
+/// } on ClipforgeException catch (e) {
 ///   showError(e.message);
 /// }
 /// ```
-sealed class FrameforgeException implements Exception {
-  const FrameforgeException(this.message);
+sealed class ClipforgeException implements Exception {
+  const ClipforgeException(this.message);
 
   /// What went wrong, in a sentence that can be shown to a developer.
   final String message;
@@ -24,20 +24,20 @@ sealed class FrameforgeException implements Exception {
 /// The platform, browser or device cannot encode video.
 ///
 /// On the web this means the browser has no WebCodecs, or no H.264
-/// encoder. On iOS, macOS and Linux, frameforge has no encoder yet.
-class UnsupportedPlatformException extends FrameforgeException {
+/// encoder. On iOS, macOS and Linux, clipforge has no encoder yet.
+class UnsupportedPlatformException extends ClipforgeException {
   /// Creates the exception.
   const UnsupportedPlatformException(super.message);
 }
 
 /// The composition or the render settings cannot produce a video.
-class InvalidCompositionException extends FrameforgeException {
+class InvalidCompositionException extends ClipforgeException {
   /// Creates the exception.
   const InvalidCompositionException(super.message);
 }
 
 /// The video encoder of the platform failed.
-class EncoderException extends FrameforgeException {
+class EncoderException extends ClipforgeException {
   /// Creates the exception.
   const EncoderException(super.message, {this.code = 'encoder_error'});
 
@@ -47,7 +47,7 @@ class EncoderException extends FrameforgeException {
 }
 
 /// A sound of the composition could not be read or decoded.
-class AudioDecodeException extends FrameforgeException {
+class AudioDecodeException extends ClipforgeException {
   /// Creates the exception.
   const AudioDecodeException(super.message, {required this.source});
 
@@ -56,7 +56,7 @@ class AudioDecodeException extends FrameforgeException {
 }
 
 /// A `RenderHold` stayed pending for longer than the render allows.
-class RenderHoldTimeoutException extends FrameforgeException {
+class RenderHoldTimeoutException extends ClipforgeException {
   /// Creates the exception.
   const RenderHoldTimeoutException(
     super.message, {
@@ -72,7 +72,7 @@ class RenderHoldTimeoutException extends FrameforgeException {
 }
 
 /// A font of the composition could not be read or loaded.
-class FontLoadException extends FrameforgeException {
+class FontLoadException extends ClipforgeException {
   /// Creates the exception.
   const FontLoadException(
     super.message, {
@@ -88,7 +88,7 @@ class FontLoadException extends FrameforgeException {
 }
 
 /// The render was cancelled with `RenderJob.cancel`.
-class RenderCancelledException extends FrameforgeException {
+class RenderCancelledException extends ClipforgeException {
   /// Creates the exception.
   const RenderCancelledException() : super('The render was cancelled.');
 }

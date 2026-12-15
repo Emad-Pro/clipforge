@@ -1,6 +1,6 @@
-# frameforge example
+# clipforge example
 
-A gallery of three compositions made with frameforge:
+A gallery of three compositions made with clipforge:
 
 - **Year in review**: a 1080×1920 story with a `Series` of scenes, counters
   and springs.

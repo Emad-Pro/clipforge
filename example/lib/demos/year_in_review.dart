@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:clipforge/clipforge.dart';
 import 'package:flutter/material.dart';
-import 'package:frameforge/frameforge.dart';
 
 /// A vertical "year in review" story: three scenes joined by fades.
 ///

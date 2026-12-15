@@ -1,5 +1,5 @@
 name: Feature request
-description: Something frameforge should be able to do.
+description: Something clipforge should be able to do.
 labels: [enhancement]
 body:
   - type: textarea

@@ -1,4 +1,4 @@
-import 'package:frameforge/frameforge.dart';
+import 'package:clipforge/clipforge.dart';
 
 import '../demos/arabic_quote.dart';
 import '../demos/logo_sting.dart';

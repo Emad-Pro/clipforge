@@ -11,7 +11,7 @@
 
 using Microsoft::WRL::ComPtr;
 
-namespace frameforge {
+namespace clipforge {
 
 bool DecodeAudioFile(const std::wstring& path, DecodedAudio* out,
                      std::string* error) {
@@ -85,4 +85,4 @@ bool DecodeAudioFile(const std::wstring& path, DecodedAudio* out,
   return true;
 }
 
-}  // namespace frameforge
+}  // namespace clipforge

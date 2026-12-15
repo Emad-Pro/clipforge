@@ -1,8 +1,8 @@
 name: Publish
 
 # Publishes to pub.dev when a version tag such as v0.2.0 is pushed.
-# Set it up once at https://pub.dev/packages/frameforge/admin:
-# "Enable publishing from GitHub Actions", repository Emad-Pro/frameforge,
+# Set it up once at https://pub.dev/packages/clipforge/admin:
+# "Enable publishing from GitHub Actions", repository Emad-Pro/clipforge,
 # tag pattern v{{version}}, environment pub.dev.
 
 on:

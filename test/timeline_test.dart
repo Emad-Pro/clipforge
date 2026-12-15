@@ -1,6 +1,6 @@
+import 'package:clipforge/clipforge.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frameforge/frameforge.dart';
 
 /// Shows the frame it sees as text, so tests can read it.
 class _Probe extends StatelessWidget {

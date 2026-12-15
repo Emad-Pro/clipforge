@@ -9,10 +9,10 @@ import '../errors.dart';
 import 'backend.dart';
 
 /// Talks to the native encoders of Android and Windows.
-class MethodChannelBackend extends FrameforgeBackend {
+class MethodChannelBackend extends ClipforgeBackend {
   /// Uses [channel], which tests can replace.
   MethodChannelBackend({
-    this.channel = const MethodChannel('dev.frameforge/encoder'),
+    this.channel = const MethodChannel('dev.clipforge/encoder'),
   });
 
   /// The channel to the native side.
@@ -26,14 +26,14 @@ class MethodChannelBackend extends FrameforgeBackend {
   @override
   Future<String?> unsupportedReason() async {
     if (!_platforms.contains(defaultTargetPlatform)) {
-      return 'frameforge has no video encoder for '
+      return 'clipforge has no video encoder for '
           '${defaultTargetPlatform.name} yet. Supported: Android, Windows and '
           'the web.';
     }
     try {
       return await channel.invokeMethod<String>('unsupportedReason');
     } on MissingPluginException {
-      return 'The frameforge plugin is not registered. Stop the app and run '
+      return 'The clipforge plugin is not registered. Stop the app and run '
           'it again (a hot restart does not load new plugins).';
     }
   }
@@ -55,7 +55,7 @@ class MethodChannelBackend extends FrameforgeBackend {
       final String ext = input.extension == null ? 'bin' : input.extension!;
       temp = File(
         '${Directory.systemTemp.path}${Platform.pathSeparator}'
-        'frameforge_${DateTime.now().microsecondsSinceEpoch}.$ext',
+        'clipforge_${DateTime.now().microsecondsSinceEpoch}.$ext',
       );
       await temp.writeAsBytes(input.bytes!, flush: true);
       path = temp.path;
@@ -103,7 +103,7 @@ class MethodChannelBackend extends FrameforgeBackend {
       );
     } on MissingPluginException {
       throw const UnsupportedPlatformException(
-        'The frameforge plugin is not registered. Stop the app and run it '
+        'The clipforge plugin is not registered. Stop the app and run it '
         'again (a hot restart does not load new plugins).',
       );
     }
