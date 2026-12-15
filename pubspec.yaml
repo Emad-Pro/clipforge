@@ -1,8 +1,8 @@
 name: frameforge
 description: >-
   Render Flutter widgets into real MP4 videos, on the device. Frame-accurate
-  timeline API, audio mixing and a live preview player. Android, iOS, macOS,
-  Windows and the web, with no FFmpeg.
+  timeline API, audio mixing, run-time fonts and a live preview player.
+  Android, Windows and the web, with no FFmpeg.
 version: 0.1.0
 repository: https://github.com/Emad-Pro/frameforge
 issue_tracker: https://github.com/Emad-Pro/frameforge/issues
@@ -40,12 +40,6 @@ flutter:
       android:
         package: dev.frameforge.frameforge
         pluginClass: FrameforgePlugin
-      ios:
-        pluginClass: FrameforgePlugin
-        sharedDarwinSource: true
-      macos:
-        pluginClass: FrameforgePlugin
-        sharedDarwinSource: true
       windows:
         pluginClass: FrameforgePluginCApi
       web:

@@ -116,6 +116,9 @@ jobs:
 
   apple:
     name: Encode on macOS and iOS
+    # iOS and macOS are not declared in pubspec.yaml yet. Declare them, then
+    # remove this line.
+    if: false
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4

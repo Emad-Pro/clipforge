@@ -12,7 +12,7 @@ is saved to Downloads, on phones to the app's documents, and on the web it is
 downloaded.
 
 ```sh
-flutter run -d windows     # or macos, an Android or iOS device, chrome
+flutter run -d windows     # or an Android device, or chrome
 ```
 
 The integration tests encode real files on the device and decode them back:

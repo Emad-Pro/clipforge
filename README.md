@@ -51,11 +51,13 @@ final result = await VideoRenderer.render(
 | Platform | Video | Audio | Minimum |
 | --- | --- | --- | --- |
 | Android | MediaCodec H.264, hardware first | AAC | API 24 |
-| iOS | AVAssetWriter H.264 | AAC | iOS 13 |
-| macOS | AVAssetWriter H.264 | AAC | macOS 10.15 |
 | Windows | Media Foundation H.264, hardware first | AAC | Windows 10 |
 | Web | WebCodecs H.264, muxed in Dart | AAC, or Opus where the browser has no AAC encoder | A browser with WebCodecs |
-| Linux | Not yet: `VideoRenderer.unsupportedReason()` says so | | |
+| iOS, macOS | Written, coming in a later release once tested on Apple hardware | | |
+| Linux | Not yet | | |
+
+On a platform without an encoder, `VideoRenderer.unsupportedReason()` returns
+a sentence saying so; the preview player works everywhere.
 
 The output is a standard `.mp4` that plays in browsers, on phones, in
 messaging apps and in video editors.
@@ -327,6 +329,8 @@ most; the frame size matters more than the number of widgets.
   There `unsupportedReason()` asks the user to install the Media Feature Pack.
 - **Size.** Width and height must be even and between 16 and 4096 pixels after
   `scale`. Some phone encoders stop at 1920×1088.
+- **iOS and macOS** encoders (AVAssetWriter) are in the repository and will be
+  released once they are tested on Apple hardware.
 - **Linux** has no encoder yet. Contributions are welcome.
 
 ## Example
@@ -339,7 +343,7 @@ quality settings, progress with cancel, and saving or downloading the result.
 **frameforge** بتحوّل أي Widget في Flutter لفيديو MP4 حقيقي على الجهاز نفسه،
 من غير FFmpeg ولا سيرفر ولا تسجيل شاشة. بتوصف الفيديو بالـ widgets اللي
 بتكتبها كل يوم، وتشوفه لايف جوه التطبيق، وبعدين تصدّره بالـ encoder الموجود
-أصلاً في النظام. شغالة على Android وiOS وmacOS وWindows والويب.
+أصلاً في النظام. شغالة حالياً على Android وWindows والويب، وiOS وmacOS جايين في إصدار قريب.
 
 - كل فريم بيتبني من رقمه، فالفيديو بيطلع **نفسه بالظبط** على أي جهاز مهما كانت سرعته.
 - العربي والكتابة من اليمين لليسار شغالين زي باقي Flutter: حط

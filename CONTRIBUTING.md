@@ -14,7 +14,8 @@ can send.
 | `lib/src/backend` | The interface every encoder implements, and the method channel |
 | `lib/src/mp4` | The MP4 muxer used on the web, and `Mp4Info` |
 | `lib/src/web` | WebCodecs bindings and the web encoder |
-| `android`, `darwin`, `windows` | The native encoders |
+| `android`, `windows` | The native encoders |
+| `darwin` | The iOS and macOS encoder, not released yet: enable it in `pubspec.yaml` to work on it |
 
 Dart decides everything it can: frame timing, mixing, validation and errors.
 The native code only encodes frames and sound and decodes compressed audio,
