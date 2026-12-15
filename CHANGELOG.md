@@ -12,6 +12,8 @@ First release.
 - Sound: `AudioClip` from assets, files or bytes, with start, trim, duration,
   volume, fades and looping, mixed at 48 kHz stereo through a soft limiter and
   encoded to AAC.
+- `VideoFont` and `FontSource`: fonts loaded at run time from assets, files,
+  bytes or URLs, before the first frame of a render or a preview.
 - `VideoRenderer.render` and `VideoRenderer.start` with progress, time left
   and cancel, to a file or to memory. `RenderHold` delays a frame until its
   data is ready.

@@ -22,9 +22,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  fonts:
-    - family: Cairo
-      fonts:
-        - asset: assets/fonts/Cairo-Regular.ttf
-        - asset: assets/fonts/Cairo-Bold.ttf
-          weight: 700
+  # The Arabic demo loads Cairo at run time with VideoFont, so the files are
+  # plain assets and not declared under fonts:.
+  assets:
+    - assets/fonts/Cairo-Regular.ttf
+    - assets/fonts/Cairo-Bold.ttf

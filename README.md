@@ -41,6 +41,8 @@ final result = await VideoRenderer.render(
   system or the browser. frameforge adds no native video library to your app.
 - **Sound included.** Mix music and effects with start, trim, volume, fades and
   looping. WAV is decoded in Dart; MP3, AAC and M4A use the platform decoder.
+- **Any font, at run time.** Load brand or user fonts from a file, bytes or a
+  URL with `VideoFont`; no `pubspec.yaml` entry needed.
 - **Right-to-left ready.** Arabic, Hebrew and any `TextDirection` and `Locale`
   work as they do in the rest of Flutter.
 
@@ -184,6 +186,40 @@ A source is an asset, a file path or bytes, as in
 stereo and mixed through a soft limiter, so loud overlaps do not clip. Each
 source is decoded once, however many clips use it.
 
+## Fonts
+
+Fonts declared in `pubspec.yaml` work as anywhere in Flutter. For fonts that
+are only known at run time, such as a brand font per customer, a font the user
+picked or one from your server, list them in the composition:
+
+```dart
+VideoComposition(
+  // …
+  fonts: [
+    VideoFont('Brand', [
+      FontSource.network(Uri.parse('https://cdn.example.com/Brand-Regular.ttf')),
+      FontSource.network(Uri.parse('https://cdn.example.com/Brand-Bold.ttf')),
+    ]),
+    VideoFont('Signature', [FontSource.file(pickedFile.path)]),
+  ],
+  builder: (context, frame) => const Text(
+    'Thank you',
+    style: TextStyle(fontFamily: 'Brand', fontWeight: FontWeight.bold),
+  ),
+)
+```
+
+A `FontSource` is an asset, a file, bytes or a URL. Give every weight and style
+of a family as its own source under the same family name; Flutter picks the
+file that matches the `TextStyle`. The renderer loads the fonts before the
+first frame and the player before it shows the composition, so no frame ever
+uses a fallback font. Each family is loaded once per app run.
+
+Files must be TTF, OTF or TTC. WOFF and WOFF2 web fonts are refused with a
+clear message: convert them first. On the web, a font URL must allow your
+page's origin (CORS). Call `VideoFont.load()` yourself to load a font ahead of
+time or to check a file the user picked.
+
 ## Preview
 
 `VideoCompositionPlayer` plays a composition live in your app, with a scrubber,
@@ -264,6 +300,7 @@ Every failure is a `FrameforgeException`, a sealed class:
 | `InvalidCompositionException` | The size is empty, odd or above 4096 pixels, or a file output is asked for on the web |
 | `EncoderException` | The platform encoder failed; `code` says how |
 | `AudioDecodeException` | A sound could not be read; `source` says which |
+| `FontLoadException` | A font could not be read or is not TTF/OTF; `family` and `source` say which |
 | `RenderHoldTimeoutException` | A `RenderHold` was never released |
 | `RenderCancelledException` | `job.cancel()` was called |
 
@@ -308,6 +345,8 @@ quality settings, progress with cancel, and saving or downloading the result.
 - العربي والكتابة من اليمين لليسار شغالين زي باقي Flutter: حط
   `textDirection: TextDirection.rtl` و`locale: Locale('ar')` في الـ composition.
 - تقدر تضيف موسيقى ومؤثرات صوتية، وتتحكم في توقيتها وعلوّ صوتها والـ fade.
+- تقدر تضيف أي خط وقت التشغيل بـ `VideoFont`: من ملف اختاره المستخدم، أو من رابط،
+  أو من bytes، من غير ما تكتبه في `pubspec.yaml`.
 
 استخدامات: ملخص السنة لعملاء تطبيقك، وستوري إنجازات، وشهادات، وإعلانات
 بتتعمل من بيانات حقيقية، ومقاطع ترحيب باسم كل مستخدم.

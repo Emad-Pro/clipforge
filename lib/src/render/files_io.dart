@@ -42,3 +42,21 @@ Future<void> deleteFile(String path) async {
 Future<void> ensureParent(String path) async {
   await File(path).parent.create(recursive: true);
 }
+
+/// Downloads [url] and returns the body. Throws on a status other than 2xx.
+Future<Uint8List> fetchBytes(Uri url) async {
+  final HttpClient client = HttpClient();
+  try {
+    final HttpClientRequest request = await client.getUrl(url);
+    final HttpClientResponse response = await request.close();
+    if (response.statusCode < 200 || response.statusCode > 299) {
+      await response.drain<void>();
+      throw HttpException('HTTP ${response.statusCode}', uri: url);
+    }
+    final BytesBuilder body = BytesBuilder(copy: false);
+    await response.forEach(body.add);
+    return body.takeBytes();
+  } finally {
+    client.close();
+  }
+}
