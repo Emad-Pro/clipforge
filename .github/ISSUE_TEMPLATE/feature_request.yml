@@ -1,0 +1,22 @@
+name: Feature request
+description: Something frameforge should be able to do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: video
+    attributes:
+      label: The video you want to make
+      description: What it shows, its size and length, and where it will be used.
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: What stops you today
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: How you would like to write it
+      render: dart

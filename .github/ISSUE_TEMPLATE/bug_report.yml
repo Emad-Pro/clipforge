@@ -1,0 +1,36 @@
+name: Bug report
+description: A render fails, or the video looks or sounds wrong.
+labels: [bug]
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and device
+      description: For the web, the browser and its version.
+      placeholder: Android 14, Pixel 7 / Chrome 131 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest composition that shows it
+      description: Include the `VideoComposition` and the `RenderSettings`.
+      render: dart
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happens
+      description: >-
+        The error and its stack trace, or what is wrong in the video.
+        `RenderResult.encoderName` and `RenderResult.warnings` help.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: frameforge and `flutter --version`.
+    validations:
+      required: true
