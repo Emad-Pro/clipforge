@@ -1,0 +1,8 @@
+.dart_tool/
+build/
+coverage/
+.github/
+tool/
+example/build/
+example/.dart_tool/
+pubspec_overrides.yaml
