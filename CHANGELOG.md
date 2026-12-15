@@ -19,7 +19,7 @@ First release.
   data is ready.
 - `VideoCompositionPlayer` and `VideoCompositionController` for a live,
   frame-accurate preview.
-- Encoders: MediaCodec on Android, AVAssetWriter on iOS and macOS, Media
-  Foundation on Windows, WebCodecs with a Dart MP4 muxer on the web (JavaScript
-  and WebAssembly builds).
+- Encoders: MediaCodec on Android, Media Foundation on Windows, and WebCodecs
+  with a Dart MP4 muxer on the web (JavaScript and WebAssembly builds). iOS
+  and macOS follow in a later release.
 - `Mp4Info` reads the tracks, size and duration of an MP4 file.

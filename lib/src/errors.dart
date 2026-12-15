@@ -24,7 +24,7 @@ sealed class FrameforgeException implements Exception {
 /// The platform, browser or device cannot encode video.
 ///
 /// On the web this means the browser has no WebCodecs, or no H.264
-/// encoder. On Linux, frameforge has no encoder yet.
+/// encoder. On iOS, macOS and Linux, frameforge has no encoder yet.
 class UnsupportedPlatformException extends FrameforgeException {
   /// Creates the exception.
   const UnsupportedPlatformException(super.message);

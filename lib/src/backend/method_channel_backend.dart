@@ -8,7 +8,7 @@ import '../audio/pcm.dart';
 import '../errors.dart';
 import 'backend.dart';
 
-/// Talks to the native encoders of Android, iOS, macOS and Windows.
+/// Talks to the native encoders of Android and Windows.
 class MethodChannelBackend extends FrameforgeBackend {
   /// Uses [channel], which tests can replace.
   MethodChannelBackend({
@@ -20,8 +20,6 @@ class MethodChannelBackend extends FrameforgeBackend {
 
   static const Set<TargetPlatform> _platforms = <TargetPlatform>{
     TargetPlatform.android,
-    TargetPlatform.iOS,
-    TargetPlatform.macOS,
     TargetPlatform.windows,
   };
 
@@ -29,8 +27,8 @@ class MethodChannelBackend extends FrameforgeBackend {
   Future<String?> unsupportedReason() async {
     if (!_platforms.contains(defaultTargetPlatform)) {
       return 'frameforge has no video encoder for '
-          '${defaultTargetPlatform.name} yet. Supported: Android, iOS, macOS, '
-          'Windows and the web.';
+          '${defaultTargetPlatform.name} yet. Supported: Android, Windows and '
+          'the web.';
     }
     try {
       return await channel.invokeMethod<String>('unsupportedReason');
