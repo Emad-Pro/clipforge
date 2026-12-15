@@ -8,6 +8,14 @@ VideoComposition arabicQuote() => VideoComposition(
       background: const Color(0xFF0F172A),
       textDirection: TextDirection.rtl,
       locale: const Locale('ar'),
+      // Loaded at run time. A FontSource can also be a file the user picked,
+      // bytes, or a URL.
+      fonts: const <VideoFont>[
+        VideoFont('Cairo', <FontSource>[
+          FontSource.asset('assets/fonts/Cairo-Regular.ttf'),
+          FontSource.asset('assets/fonts/Cairo-Bold.ttf'),
+        ]),
+      ],
       builder: (BuildContext context, VideoFrame frame) => const _QuoteCard(),
     );
 

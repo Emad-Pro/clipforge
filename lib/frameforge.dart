@@ -32,6 +32,7 @@ export 'src/core/render_hold.dart' show RenderHold;
 export 'src/core/timeline.dart';
 export 'src/core/video_frame.dart';
 export 'src/errors.dart';
+export 'src/fonts/video_font.dart' hide checkFontBytes;
 export 'src/mp4/mp4_info.dart';
 export 'src/player/player.dart';
 export 'src/render/render_types.dart';

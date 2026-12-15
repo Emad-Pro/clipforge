@@ -1,3 +1,5 @@
+import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 import 'dart:typed_data';
 
 /// Whether this platform has a file system that frameforge can write to.
@@ -28,3 +30,20 @@ Future<void> deleteFile(String path) async {}
 
 /// Creates the folder that will hold [path].
 Future<void> ensureParent(String path) async => _noFiles();
+
+@JS('fetch')
+external JSPromise<JSObject> _fetch(JSString url);
+
+/// Downloads [url] with the browser's `fetch` and returns the body. The
+/// server must allow the page's origin (CORS).
+Future<Uint8List> fetchBytes(Uri url) async {
+  final JSObject response = await _fetch(url.toString().toJS).toDart;
+  if (!response.getProperty<JSBoolean>('ok'.toJS).toDart) {
+    final int status = response.getProperty<JSNumber>('status'.toJS).toDartInt;
+    throw StateError('HTTP $status');
+  }
+  final JSArrayBuffer body = await response
+      .callMethod<JSPromise<JSArrayBuffer>>('arrayBuffer'.toJS)
+      .toDart;
+  return body.toDart.asUint8List();
+}

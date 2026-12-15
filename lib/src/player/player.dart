@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../core/composition.dart';
+import '../fonts/video_font.dart';
 
 /// Plays, pauses and seeks a [VideoCompositionPlayer].
 ///
@@ -117,6 +119,7 @@ class _VideoCompositionPlayerState extends State<VideoCompositionPlayer>
   int _anchorFrame = 0;
   int _lastFrame = -1;
   bool _wasPlaying = false;
+  bool _fontsReady = true;
 
   VideoCompositionController get _controller =>
       widget.controller ??
@@ -132,6 +135,7 @@ class _VideoCompositionPlayerState extends State<VideoCompositionPlayer>
       .._attach(widget.composition)
       ..addListener(_sync);
     _sync();
+    _loadFonts();
   }
 
   @override
@@ -148,6 +152,37 @@ class _VideoCompositionPlayerState extends State<VideoCompositionPlayer>
     _controller._attach(widget.composition);
     _anchorElapsed = null;
     _sync();
+    if (!listEquals(old.composition.fonts, widget.composition.fonts)) {
+      _loadFonts();
+    }
+  }
+
+  /// Shows the background until the composition's fonts are loaded, so the
+  /// preview never flashes a fallback font. A font that fails is reported
+  /// and the preview goes on with the fallback.
+  void _loadFonts() {
+    final VideoComposition target = widget.composition;
+    if (VideoFont.allLoaded(target.fonts)) {
+      _fontsReady = true;
+      return;
+    }
+    _fontsReady = false;
+    void done() {
+      if (mounted && identical(widget.composition, target)) {
+        setState(() => _fontsReady = true);
+      }
+    }
+
+    VideoFont.loadAll(target.fonts).then((_) => done(),
+        onError: (Object error, StackTrace stack) {
+      FlutterError.reportError(FlutterErrorDetails(
+        exception: error,
+        stack: stack,
+        library: 'frameforge',
+        context: ErrorDescription('while loading the fonts of a composition'),
+      ));
+      done();
+    });
   }
 
   void _sync() {
@@ -209,7 +244,14 @@ class _VideoCompositionPlayerState extends State<VideoCompositionPlayer>
           fit: widget.fit,
           child: SizedBox.fromSize(
             size: c.size,
-            child: CompositionView(composition: c, frame: _controller),
+            child: _fontsReady
+                ? CompositionView(composition: c, frame: _controller)
+                : ColoredBox(
+                    color: Color.alphaBlend(
+                      c.background,
+                      const Color(0xFF000000),
+                    ),
+                  ),
           ),
         ),
       ),

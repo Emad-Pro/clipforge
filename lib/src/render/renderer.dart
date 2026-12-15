@@ -14,6 +14,7 @@ import '../backend/backend.dart';
 import '../core/composition.dart';
 import '../core/render_hold.dart';
 import '../errors.dart';
+import '../fonts/video_font.dart';
 import 'files.dart';
 import 'offscreen_stage.dart';
 import 'render_types.dart';
@@ -154,6 +155,10 @@ class RenderJob extends ChangeNotifier {
         _checkCancelled();
       }
       mixer = AudioMixer(tracks, frames: audioFrames);
+    }
+    if (c.fonts.isNotEmpty) {
+      await VideoFont.loadAll(c.fonts);
+      _checkCancelled();
     }
 
     final bool toFile = output is FileRenderOutput;

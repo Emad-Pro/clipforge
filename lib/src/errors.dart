@@ -71,6 +71,22 @@ class RenderHoldTimeoutException extends FrameforgeException {
   final List<String> labels;
 }
 
+/// A font of the composition could not be read or loaded.
+class FontLoadException extends FrameforgeException {
+  /// Creates the exception.
+  const FontLoadException(
+    super.message, {
+    required this.family,
+    required this.source,
+  });
+
+  /// The family that failed, as given to `VideoFont`.
+  final String family;
+
+  /// Describes the font file that failed, such as `file "C:/fonts/brand.ttf"`.
+  final String source;
+}
+
 /// The render was cancelled with `RenderJob.cancel`.
 class RenderCancelledException extends FrameforgeException {
   /// Creates the exception.

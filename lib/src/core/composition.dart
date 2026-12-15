@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../audio/audio_clip.dart';
+import '../fonts/video_font.dart';
 import 'render_hold.dart';
 import 'video_frame.dart';
 
@@ -56,6 +57,7 @@ class VideoComposition {
     this.textDirection = TextDirection.ltr,
     this.locale,
     this.audio = const <AudioClip>[],
+    this.fonts = const <VideoFont>[],
   }) : assert(fps > 0 && fps <= 240, 'fps must be between 1 and 240');
 
   /// Size of the video in logical pixels.
@@ -84,6 +86,11 @@ class VideoComposition {
   /// Sound of the video, mixed from these clips.
   final List<AudioClip> audio;
 
+  /// Fonts loaded at run time before the composition is shown or rendered,
+  /// such as a brand font from a URL or a file the user picked. Fonts
+  /// declared in `pubspec.yaml` do not need to be listed. See [VideoFont].
+  final List<VideoFont> fonts;
+
   /// Number of frames in the video, at least 1.
   int get frameCount {
     final int count = (duration.inMicroseconds * fps / 1000000).round();
@@ -104,6 +111,7 @@ class VideoComposition {
     TextDirection? textDirection,
     Locale? locale,
     List<AudioClip>? audio,
+    List<VideoFont>? fonts,
   }) =>
       VideoComposition(
         size: size ?? this.size,
@@ -114,6 +122,7 @@ class VideoComposition {
         textDirection: textDirection ?? this.textDirection,
         locale: locale ?? this.locale,
         audio: audio ?? this.audio,
+        fonts: fonts ?? this.fonts,
       );
 }
 
