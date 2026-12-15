@@ -1,6 +1,6 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:frameforge/frameforge.dart';
 import 'package:frameforge/frameforge_backend.dart';
@@ -96,6 +96,19 @@ Future<List<CheckLine>> runSelfCheck() async {
       'Decoded the sound back: RMS ${rms.toStringAsFixed(3)} '
       '(expected 0.354).',
     );
+
+    // A font from a URL. On the web the app's own assets are a same-origin
+    // URL; elsewhere the asset loader stands in for the download.
+    final VideoFont font = VideoFont('SelfCheckCairo', <FontSource>[
+      if (kIsWeb)
+        FontSource.network(
+          Uri.base.resolve('assets/assets/fonts/Cairo-Regular.ttf'),
+        )
+      else
+        const FontSource.asset('assets/fonts/Cairo-Regular.ttf'),
+    ]);
+    await font.load();
+    add(font.isLoaded, 'Loaded a font at run time: $font.');
   } catch (e) {
     add(false, 'Error: $e');
   }
