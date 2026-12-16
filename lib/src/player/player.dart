@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
 
 import '../core/composition.dart';
 import '../fonts/video_font.dart';
@@ -271,6 +271,11 @@ class _VideoCompositionPlayerState extends State<VideoCompositionPlayer>
   }
 }
 
+const Color _white = Color(0xFFFFFFFF);
+const Color _white24 = Color(0x3DFFFFFF);
+
+/// Play/pause, a scrubber and the time, drawn with plain widgets so the
+/// player has no dependency on a design system.
 class _Controls extends StatelessWidget {
   const _Controls({required this.controller, required this.composition});
 
@@ -286,68 +291,191 @@ class _Controls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      type: MaterialType.transparency,
-      child: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: <Color>[Color(0x00000000), Color(0xB3000000)],
-          ),
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: <Color>[Color(0x00000000), Color(0xB3000000)],
         ),
-        child: IconTheme(
-          data: const IconThemeData(color: Colors.white),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(4, 16, 12, 4),
-            child: ValueListenableBuilder<int>(
-              valueListenable: controller,
-              builder: (BuildContext context, int frame, Widget? _) {
-                final int last = composition.frameCount - 1;
-                return Row(
-                  children: <Widget>[
-                    IconButton(
-                      tooltip: controller.isPlaying ? 'Pause' : 'Play',
-                      icon: Icon(
-                        controller.isPlaying ? Icons.pause : Icons.play_arrow,
-                      ),
-                      onPressed: controller.toggle,
-                    ),
-                    Expanded(
-                      child: SliderTheme(
-                        data: SliderTheme.of(context).copyWith(
-                          activeTrackColor: Colors.white,
-                          inactiveTrackColor: Colors.white24,
-                          thumbColor: Colors.white,
-                          overlayColor: Colors.white24,
-                          trackHeight: 3,
-                        ),
-                        child: Slider(
-                          value: frame.clamp(0, last).toDouble(),
-                          max: last < 1 ? 1 : last.toDouble(),
-                          onChanged: (double v) =>
-                              controller.seekToFrame(v.round()),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      '${_time(controller.position)} / '
-                      '${_time(composition.duration)}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontFeatures: <FontFeature>[
-                          FontFeature.tabularFigures(),
-                        ],
-                      ),
-                    ),
-                  ],
-                );
-              },
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(4, 16, 12, 4),
+        child: ValueListenableBuilder<int>(
+          valueListenable: controller,
+          builder: (BuildContext context, int frame, Widget? _) {
+            final int last = composition.frameCount - 1;
+            return Row(
+              children: <Widget>[
+                _PlayButton(
+                  playing: controller.isPlaying,
+                  onPressed: controller.toggle,
+                ),
+                Expanded(
+                  child: _Scrubber(
+                    value: last < 1 ? 0 : frame.clamp(0, last) / last,
+                    onChanged: (double v) =>
+                        controller.seekToFrame((v * last).round()),
+                  ),
+                ),
+                Text(
+                  '${_time(controller.position)} / '
+                  '${_time(composition.duration)}',
+                  style: const TextStyle(
+                    color: _white,
+                    fontSize: 12,
+                    fontFeatures: <FontFeature>[
+                      FontFeature.tabularFigures(),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _PlayButton extends StatelessWidget {
+  const _PlayButton({required this.playing, required this.onPressed});
+
+  final bool playing;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: playing ? 'Pause' : 'Play',
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onPressed,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: CustomPaint(
+              size: const Size.square(18),
+              painter: _PlayPausePainter(playing: playing),
             ),
           ),
         ),
       ),
     );
   }
+}
+
+class _PlayPausePainter extends CustomPainter {
+  const _PlayPausePainter({required this.playing});
+
+  final bool playing;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Paint paint = Paint()..color = _white;
+    final double w = size.width;
+    final double h = size.height;
+    if (playing) {
+      final double bar = w * 0.3;
+      final Radius r = Radius.circular(bar * 0.2);
+      canvas
+        ..drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.1, 0, bar, h), r),
+          paint,
+        )
+        ..drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(w * 0.6, 0, bar, h), r),
+          paint,
+        );
+    } else {
+      canvas.drawPath(
+        Path()
+          ..moveTo(w * 0.15, 0)
+          ..lineTo(w, h / 2)
+          ..lineTo(w * 0.15, h)
+          ..close(),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PlayPausePainter old) => old.playing != playing;
+}
+
+/// A thin track with a thumb; tap or drag anywhere on it to seek.
+class _Scrubber extends StatelessWidget {
+  const _Scrubber({required this.value, required this.onChanged});
+
+  /// Position from 0 to 1.
+  final double value;
+  final ValueChanged<double> onChanged;
+
+  static const double _inset = 10;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final double width = constraints.maxWidth - _inset * 2;
+        void seek(Offset local) {
+          if (width <= 0) return;
+          onChanged(((local.dx - _inset) / width).clamp(0.0, 1.0));
+        }
+
+        final int percent = (value * 100).round();
+        return Semantics(
+          slider: true,
+          value: '$percent%',
+          increasedValue: '${(percent + 5).clamp(0, 100)}%',
+          decreasedValue: '${(percent - 5).clamp(0, 100)}%',
+          onIncrease: () => onChanged((value + 0.05).clamp(0.0, 1.0)),
+          onDecrease: () => onChanged((value - 0.05).clamp(0.0, 1.0)),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapDown: (TapDownDetails d) => seek(d.localPosition),
+            onHorizontalDragStart: (DragStartDetails d) =>
+                seek(d.localPosition),
+            onHorizontalDragUpdate: (DragUpdateDetails d) =>
+                seek(d.localPosition),
+            child: SizedBox(
+              height: 48,
+              child: CustomPaint(
+                painter: _ScrubberPainter(value: value, inset: _inset),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ScrubberPainter extends CustomPainter {
+  const _ScrubberPainter({required this.value, required this.inset});
+
+  final double value;
+  final double inset;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double y = size.height / 2;
+    final double left = inset;
+    final double right = size.width - inset;
+    final double x = left + (right - left) * value.clamp(0.0, 1.0);
+    final Paint track = Paint()
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    canvas
+      ..drawLine(Offset(left, y), Offset(right, y), track..color = _white24)
+      ..drawLine(Offset(left, y), Offset(x, y), track..color = _white)
+      ..drawCircle(Offset(x, y), 7, Paint()..color = _white);
+  }
+
+  @override
+  bool shouldRepaint(_ScrubberPainter old) =>
+      old.value != value || old.inset != inset;
 }

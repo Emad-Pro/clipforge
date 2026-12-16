@@ -1,3 +1,11 @@
+## 0.1.1
+
+- The preview player's controls are now drawn with plain widgets, so
+  `VideoCompositionPlayer` no longer imports `package:flutter/material.dart`
+  (deprecated since Flutter 3.47) and works without a `MaterialApp`. The play
+  button and the scrubber keep their screen-reader labels.
+- Shorter package description.
+
 ## 0.1.0
 
 First release.

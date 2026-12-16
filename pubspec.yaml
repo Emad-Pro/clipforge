@@ -1,9 +1,8 @@
 name: clipforge
 description: >-
-  Render Flutter widgets into real MP4 videos, on the device. Frame-accurate
-  timeline API, audio mixing, run-time fonts and a live preview player.
-  Android, Windows and the web, with no FFmpeg.
-version: 0.1.0
+  Render Flutter widgets into real MP4 videos on the device, with no FFmpeg.
+  Frame-accurate timeline, audio mixing, run-time fonts and a live preview.
+version: 0.1.1
 repository: https://github.com/Emad-Pro/clipforge
 issue_tracker: https://github.com/Emad-Pro/clipforge/issues
 documentation: https://github.com/Emad-Pro/clipforge#readme
