@@ -1,6 +1,4 @@
 .dart_tool/
-# iOS and macOS are not released yet: they need testing on a Mac first.
-darwin/
 build/
 coverage/
 .github/

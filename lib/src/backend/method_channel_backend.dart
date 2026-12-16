@@ -20,6 +20,8 @@ class MethodChannelBackend extends ClipforgeBackend {
 
   static const Set<TargetPlatform> _platforms = <TargetPlatform>{
     TargetPlatform.android,
+    TargetPlatform.iOS,
+    TargetPlatform.macOS,
     TargetPlatform.windows,
   };
 
@@ -27,8 +29,8 @@ class MethodChannelBackend extends ClipforgeBackend {
   Future<String?> unsupportedReason() async {
     if (!_platforms.contains(defaultTargetPlatform)) {
       return 'clipforge has no video encoder for '
-          '${defaultTargetPlatform.name} yet. Supported: Android, Windows and '
-          'the web.';
+          '${defaultTargetPlatform.name} yet. Supported: Android, iOS, macOS, '
+          'Windows and the web.';
     }
     try {
       return await channel.invokeMethod<String>('unsupportedReason');

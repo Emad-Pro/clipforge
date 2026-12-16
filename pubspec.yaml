@@ -39,6 +39,12 @@ flutter:
       android:
         package: dev.clipforge.clipforge
         pluginClass: ClipforgePlugin
+      ios:
+        pluginClass: ClipforgePlugin
+        sharedDarwinSource: true
+      macos:
+        pluginClass: ClipforgePlugin
+        sharedDarwinSource: true
       windows:
         pluginClass: ClipforgePluginCApi
       web:
